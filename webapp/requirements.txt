@@ -7,9 +7,10 @@ starlette==1.10.0
 uvicorn==0.34.2
 python-multipart==0.0.20
 openpyxl==3.1.5
-# pypdf 7.x for CVE-2026-134364/-134366/-134367 (fixed 7.0.0; review-2026-11-01 #327). 7.1.0 is the newest
-# 7.x older than the 7-day cooldown on 2026-11-22 (7.1.1 uploaded 2026-11-18).
-pypdf==7.1.0
+# pypdf 7.x for CVE-2026-134364/-134366/-134367 (fixed 7.0.0; review-2026-11-01 #327); 7.2.0 for
+# CVE-2026-145060/-145079/-145082/-145085/-145091 (crafted-PDF memory/CPU blowups; review #381).
+# 7.2.0 was uploaded 2026-11-26, past the 7-day cooldown on 2026-12-05.
+pypdf==7.2.0
 pillow==11.2.1
 # Transitive deps pinned to the versions in the 2026-11-18 image: there is no lockfile or upload cooldown here,
 # so an unpinned one would float to whatever landed on PyPI that day.
