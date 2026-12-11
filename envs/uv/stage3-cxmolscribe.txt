@@ -85,3 +85,8 @@ epam.indigo==1.46.0
 # Transitive dependency of beautifulsoup4, pinned explicitly for the CVE fixes
 # in soupsieve 4.0.1+ (review-2026-11-01 #192).
 soupsieve>=4.0.1
+
+# Transitive dependency of python-fasthtml and starlette, pinned explicitly for
+# CVE-2026-132651 and CVE-2026-142020, fixed in httpx2 2.18.0 (review #460).
+# httpx2 pins httpcore2 to the same version.
+httpx2>=2.18.0

@@ -45,6 +45,16 @@ RUN --mount=type=cache,target=/var/cache/uv \
     && UV_CACHE_DIR=/var/cache/uv VIRTUAL_ENV=/opt/cmage/webapp/.venv uv pip install -r /opt/cmage/webapp/requirements.txt \
     && apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
 
+# Security floors for the inherited stage-3 venv. The web image is usually
+# rebuilt on top of an earlier web image rather than a fresh cmage:allinone, so
+# a pin added only to envs/uv/stage3-cxmolscribe.txt would never reach it.
+# Exact versions: the build has no supply-chain cooldown of its own.
+#   httpx2/httpcore2 2.18.0: CVE-2026-132651, CVE-2026-142020 (review #460).
+RUN --mount=type=cache,target=/var/cache/uv \
+    UV_CACHE_DIR=/var/cache/uv uv pip install --python /opt/cmage/.venv-ms/bin/python \
+        "httpx2==2.18.0" "httpcore2==2.18.0" "soupsieve>=4.0.1" \
+    && uv pip check --python /opt/cmage/.venv-ms/bin/python
+
 # Stage 3 cannot run alone: it reads stage 2's workbook to learn which crops to
 # translate. This harness writes that workbook from raw images instead, which is
 # how a single-structure image upload skips segmentation. One script, not the
