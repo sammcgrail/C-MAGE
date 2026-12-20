@@ -50,9 +50,11 @@ RUN --mount=type=cache,target=/var/cache/uv \
 # a pin added only to envs/uv/stage3-cxmolscribe.txt would never reach it.
 # Exact versions: the build has no supply-chain cooldown of its own.
 #   httpx2/httpcore2 2.18.0: CVE-2026-132651, CVE-2026-142020 (review #460).
+#   soupsieve 4.1.1 (>=4.0.1 for CVE-2026-126189), pinned exact 2026-12-20 so a rebuild does not pull a release
+#   still inside the 7-day PyPI cooldown.
 RUN --mount=type=cache,target=/var/cache/uv \
     UV_CACHE_DIR=/var/cache/uv uv pip install --python /opt/cmage/.venv-ms/bin/python \
-        "httpx2==2.18.0" "httpcore2==2.18.0" "soupsieve>=4.0.1" \
+        "httpx2==2.18.0" "httpcore2==2.18.0" "soupsieve==4.1.1" \
     && uv pip check --python /opt/cmage/.venv-ms/bin/python
 
 # Stage 3 cannot run alone: it reads stage 2's workbook to learn which crops to
